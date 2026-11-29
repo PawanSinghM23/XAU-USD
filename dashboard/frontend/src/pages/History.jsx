@@ -19,7 +19,10 @@ export default function History() {
   })
   const [sortConfig, setSortConfig] = useState({ key: 'exit_time', direction: 'desc' })
   const [pagination, setPagination] = useState({ page: 1, pageSize: 50 })
+<<<<<<< HEAD
   const [cursor,C]=useState(null),[batch,B]=useState(null),[more,M]=useState(false),[loadError,E]=useState('')
+=======
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
   const [strategies, setStrategies] = useState([])
   const [exitReasons, setExitReasons] = useState([])
 
@@ -28,7 +31,11 @@ export default function History() {
       try {
         const prefs = await api.get('/api/operator/preferences')
         const res = await api.get('/api/history', { params: { limit: prefs.data.history_rows } })
+<<<<<<< HEAD
         setTrades(res.data.trades);C(res.data.next_cursor);B(prefs.data.history_rows)
+=======
+        setTrades(res.data.trades)
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
         setError(null)
 
         // Extract unique strategies and exit reasons
@@ -46,6 +53,7 @@ export default function History() {
     fetchHistory()
   }, [])
 
+<<<<<<< HEAD
   async function older(){
     M(true);E('')
     try{const {data}=await api.get('/api/history',{params:{before:cursor,limit:batch}})
@@ -55,6 +63,8 @@ export default function History() {
     }catch{E('Could not load older journal records. Retry to continue.')}finally{M(false)}
   }
 
+=======
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
   // Filter and sort trades
   const filteredTrades = trades.filter(trade => {
     if (filters.search) {
@@ -107,7 +117,10 @@ export default function History() {
         </div>
       </div>
 
+<<<<<<< HEAD
       <p>{trades.length} records loaded{cursor?' · filters apply to loaded records':''}. {cursor&&<button disabled={more} onClick={older}>Load older trades</button>}</p>{loadError&&<p role="alert">{loadError}</p>}
+=======
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
       {/* Filters */}
       <div className="card" style={{ marginBottom: '20px' }}>
         <div className="card-header">
@@ -177,7 +190,11 @@ export default function History() {
                   { key: 'sl', label: 'SL' },
                   { key: 'tp', label: 'TP' },
                   { key: 'volume', label: 'Vol' },
+<<<<<<< HEAD
                   { key: 'gross_profit', label: 'Gross' },{ key:'commission',label:'Commission' },{ key:'swap',label:'Swap' },{ key: 'net_profit', label: 'Net P/L' },
+=======
+                  { key: 'net_profit', label: 'P/L' },
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
                   { key: 'realized_r', label: 'R' },
                   { key: 'risk_percent', label: 'Risk%' },
                   { key: 'strategy', label: 'Strategy' },
@@ -204,7 +221,11 @@ export default function History() {
                   <td className="mono">{trade.exit_price.toFixed(2)}</td>
                   <td className="mono">{trade.sl?.toFixed(2) || 'N/A'}</td>
                   <td className="mono">{trade.tp?.toFixed(2) || 'N/A'}</td>
+<<<<<<< HEAD
                   <td className="mono">{trade.volume}</td>{['gross_profit','commission','swap'].map(k=><td key={k}>{formatCurrency(trade[k])}</td>)}
+=======
+                  <td className="mono">{trade.volume}</td>
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
                   <td className="mono" style={{ color: trade.net_profit >= 0 ? 'var(--accent-green)' : 'var(--accent-red)' }}>
                     {trade.net_profit >= 0 ? '+' : ''}{formatCurrency(trade.net_profit)}
                   </td>

@@ -2,13 +2,20 @@ import asyncio
 import json
 from pathlib import Path
 import time
+<<<<<<< HEAD
 import pytest
+=======
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
 import httpx
 import pandas as pd
 from test_history_replay import source
 
 
+<<<<<<< HEAD
 def test_job_validates_then_publishes_real_isolated_report(tmp_path,monkeypatch,audit_db):
+=======
+def test_job_validates_then_publishes_real_isolated_report(tmp_path,monkeypatch):
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
     from dashboard.backend import main,replay_jobs
     monkeypatch.setattr(replay_jobs,"HISTORY",tmp_path)
     monkeypatch.setattr(main,"REPLAYS",tmp_path/"reports")
@@ -69,7 +76,11 @@ def test_replay_rejects_unexpected_private_profile_fields(tmp_path,monkeypatch):
     assert not replay_jobs.datasets()["datasets"]
 
 
+<<<<<<< HEAD
 def test_managed_dataset_roundtrip(tmp_path,monkeypatch,audit_db):
+=======
+def test_managed_dataset_roundtrip(tmp_path,monkeypatch):
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
     from dashboard.backend import main,replay_jobs
     monkeypatch.setattr(replay_jobs,"HISTORY",tmp_path)
     cfg=json.loads(Path("config/replay.synthetic.json").read_text())
@@ -113,6 +124,7 @@ def test_immutable_job_index_and_paginated_audit(tmp_path,monkeypatch):
     jobs._save_status(row|dict(state="completed",configuration={}))
     assert jobs.events("id",0,"decisions")==[{"state":"INVALIDATED"}]
     assert jobs.jobs()[0]["configuration"]==row["configuration"]
+<<<<<<< HEAD
 
 
 def test_worker_phase_cannot_override_terminal_outcome():
@@ -122,3 +134,5 @@ def test_worker_phase_cannot_override_terminal_outcome():
         ("cancelling","RUNNING","CANCEL_REQUESTED"),("interrupted","FINALIZING","FAILED"),
         ("completed","RUNNING","COMPLETED")]:
         assert job_status({"state":state,"progress":{"phase":phase}})["status"] == expected
+=======
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8

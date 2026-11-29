@@ -300,9 +300,13 @@
 
 .stat-trend.negative {
   color: var(--accent-red);
+<<<<<<< HEAD
 }
 .research-facts {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:.75rem; margin:1rem 0}
 .research-facts div {min-width:0}
 .research-facts dt {font-size:.8rem; color:var(--text-secondary); text-transform:capitalize}
 .research-facts dd {margin:.25rem 0; overflow-wrap:anywhere; font-variant-numeric:tabular-nums}
 .research-facts div:has(> dd > dl) {grid-column:1/-1}
+=======
+}
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8

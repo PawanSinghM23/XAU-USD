@@ -376,6 +376,7 @@ async def system_health():
             "observed_at":datetime.now(timezone.utc).isoformat()}
 
 
+<<<<<<< HEAD
 from src.dashboard_auth import ControlBudget
 _login_budget = ControlBudget(maximum=8,seconds=60)
 
@@ -408,6 +409,8 @@ def password_logout(request:Request):
     return {"signed_out":True}
 
 
+=======
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
 @app.get("/api/operator-session", dependencies=[Depends(require_auth)])
 def operator_session():
     from src.dashboard_auth import identity
@@ -756,6 +759,7 @@ async def get_positions():
 
 
 @app.get("/api/history", dependencies=[Depends(require_auth)])
+<<<<<<< HEAD
 async def get_history(limit: int = Query(50, ge=1, le=500), before: int | None = None):
     env = config.trading.mode.lower()
     with db_manager.get_session() as session:
@@ -768,6 +772,12 @@ async def get_history(limit: int = Query(50, ge=1, le=500), before: int | None =
         fetched=query.order_by(ClosedTrade.time_close.desc(),ClosedTrade.id.desc()).limit(limit+1).all()
         trades=fetched[:limit]
         cursor=trades[-1].id if len(fetched)>limit else None
+=======
+async def get_history(limit: int = Query(50, ge=1, le=500)):
+    trades = db_manager.get_closed_trades(
+        config.trading.mode.lower(), limit
+    )
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
     result = [
         {
             "id": t.id,
@@ -782,7 +792,10 @@ async def get_history(limit: int = Query(50, ge=1, le=500), before: int | None =
             "tp": t.tp,
             "volume": t.volume,
             "gross_profit": t.profit,
+<<<<<<< HEAD
             "commission":t.commission, "swap":t.swap,
+=======
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
             "net_profit": t.net_profit,
             "realized_r": t.realized_r,
             "risk_percent": t.risk_percent,
@@ -792,7 +805,11 @@ async def get_history(limit: int = Query(50, ge=1, le=500), before: int | None =
         }
         for t in trades
     ]
+<<<<<<< HEAD
     return {"trades": result, "count": len(result), "next_cursor":cursor}
+=======
+    return {"trades": result, "count": len(result)}
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
 
 
 @app.get("/api/reports/closed", dependencies=[Depends(require_auth)])
@@ -904,6 +921,7 @@ async def get_performance(start: str = "", end: str = "", strategy: str = "", di
             dd = max(dd or 0.0, peak - equity)
             pct = max(pct or 0.0, 100 * (peak - equity) / peak)
 
+<<<<<<< HEAD
     from statistics import mean,median
     from itertools import groupby
     streaks = [(side,sum(1 for _ in block)) for side,block in groupby(
@@ -911,6 +929,8 @@ async def get_performance(start: str = "", end: str = "", strategy: str = "", di
     annual = defaultdict(float)
     for month,net in monthly.items():annual[month[:4]]+=net
 
+=======
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
     return {
         "contributors":[dict(id=t.id,ticket=t.ticket,strategy=t.strategy,direction=t.direction,net=t.net_profit,closed=t.time_close.isoformat()+"Z") for t in reversed(trades[-100:])],
         "total_trades": total,
@@ -935,12 +955,15 @@ async def get_performance(start: str = "", end: str = "", strategy: str = "", di
         "drawdown_sample_count": len(equity_curve),
         "equity_curve": equity_curve,
         "monthly_net_profit": dict(monthly),
+<<<<<<< HEAD
         "annual_net_profit": dict(annual),
         "average_r": mean(multiples),
         "median_r": median(multiples),
         "average_holding_hours": mean(durations),
         "max_consecutive_wins": max((length for side,length in streaks if side==1),default=0),
         "max_consecutive_losses": max((length for side,length in streaks if side==-1),default=0),
+=======
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
         "net_by": groups,
         "holding_hours": durations,
         "realized_r": multiples,
@@ -953,8 +976,11 @@ from dashboard.backend import replay_jobs
 from dashboard.backend import operator as operator_api
 app.include_router(operator_api.router)
 app.include_router(replay_jobs.router)
+<<<<<<< HEAD
 from dashboard.backend.notifications import router as notification_router
 app.include_router(notification_router)
+=======
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
 REPLAYS = replay_jobs.HISTORY / "reports"
 _REPLAY_FILES = {"report.json":"application/json","ledger.csv":"text/csv","summary.csv":"text/csv"}
 
@@ -1381,6 +1407,7 @@ async def websocket_endpoint(websocket: WebSocket):
     await manager.connect(websocket)
     try:
         while True:
+<<<<<<< HEAD
             try:
                 await asyncio.wait_for(websocket.receive_text(),timeout=5)
             except TimeoutError:
@@ -1388,6 +1415,9 @@ async def websocket_endpoint(websocket: WebSocket):
             if not resolve_identity(provided,config.dashboard.secret_key):
                 await websocket.close(code=1008)
                 return
+=======
+            await websocket.receive_text()  # keep-alive
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
     except WebSocketDisconnect:
         return
     finally:
@@ -1464,7 +1494,11 @@ if _dist.is_dir():
     async def dashboard_shell():
         return FileResponse(_dist / "index.html", headers={"Cache-Control": "no-store"})
 
+<<<<<<< HEAD
     for page in ("historical-data", "positions", "history", "performance", "backtesting", "journal", "plans", "reports", "strategies", "settings", "notifications"):
+=======
+    for page in ("historical-data", "positions", "history", "performance", "backtesting", "journal", "plans", "reports", "strategies", "settings"):
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
         app.add_api_route("/" + page, dashboard_shell, methods=["GET"], include_in_schema=False)
     app.mount("/", StaticFiles(directory=_dist, html=True), name="frontend")
 

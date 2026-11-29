@@ -144,6 +144,7 @@ def test_sampled_recovery_includes_recovery_observation():
     rows=[dict(time=(start+timedelta(hours=h)).isoformat(),equity=v,positions=1) for h,v in [(0,100),(1,95),(3,101)]]
     m=observation_metrics(rows,start,start+timedelta(hours=3),100)
     assert m["sampled_drawdown_duration_hours"]==3 and m["cagr_percent"] is None
+<<<<<<< HEAD
 
 
 def test_replay_account_drawdown_cannot_exceed_emergency_stop():
@@ -159,3 +160,5 @@ def test_replay_account_drawdown_cannot_exceed_emergency_stop():
     engine = SimpleNamespace(trading_config=policy.trading, risk_config=policy.risk, management=policy.trade_management)
     apply(engine, checked(policy, {"max_account_drawdown_percent": .5}))
     assert engine.risk_config.max_account_drawdown_percent == .5
+=======
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8

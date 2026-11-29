@@ -29,25 +29,40 @@ export default function Performance() {
   const [error, setError] = useState(null)
 
   useEffect(() => {
+<<<<<<< HEAD
     let active=true
     setLoading(true)
     const fetchPerformance = async () => {
       try {
         const res = await api.get('/api/performance',{params:filters})
         if(!active)return
+=======
+    const fetchPerformance = async () => {
+      try {
+        const res = await api.get('/api/performance',{params:filters})
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
         setPerformance(res.data)
         setEquityCurve(res.data.equity_curve || [])
         setMonthlyReturns(res.data.monthly_net_profit || {})
         setError(null)
       } catch (err) {
+<<<<<<< HEAD
         if(active)setError('Failed to load performance data')
       } finally {
         if(active)setLoading(false)
+=======
+        setError('Failed to load performance data')
+      } finally {
+        setLoading(false)
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
       }
     }
 
     fetchPerformance()
+<<<<<<< HEAD
     return ()=>{active=false}
+=======
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
   }, [filters])
 
   if (loading) return <div className="loading">Loading performance...</div>
@@ -131,7 +146,10 @@ export default function Performance() {
   }
 
   const stats = [
+<<<<<<< HEAD
     ...[['Average R',performance.average_r],['Median R',performance.median_r],['Average holding hours',performance.average_holding_hours],['Longest winning streak',performance.max_consecutive_wins],['Longest losing streak',performance.max_consecutive_losses]].map(([label,value])=>({label,value:formatNumber(value,label.includes('streak')?0:2)})),
+=======
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
     { label: 'Total Trades', value: performance.total_trades, icon: 'list' },
     { label: 'Win Rate', value: `${performance.win_rate}%`, icon: 'target', positive: performance.win_rate >= 50 },
     { label: 'Profit Factor', value: typeof performance.profit_factor === 'number' ? performance.profit_factor.toFixed(2) : performance.profit_factor, icon: 'ratio', positive: typeof performance.profit_factor === 'number' && performance.profit_factor > 1 },
@@ -216,6 +234,7 @@ export default function Performance() {
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', padding: '8px' }}>
             <div style={{ padding: '16px', background: 'var(--bg-tertiary)', borderRadius: 'var(--radius-md)' }}>
               <div className="stat-label">Sharpe Ratio</div>
+<<<<<<< HEAD
               <div className="stat-value" style={{ fontSize: '28px' }}>{Number.isFinite(performance.sharpe_ratio) ? performance.sharpe_ratio.toFixed(2) : 'N/A'}</div>
             </div>
             <div style={{ padding: '16px', background: 'var(--bg-tertiary)', borderRadius: 'var(--radius-md)' }}>
@@ -225,6 +244,17 @@ export default function Performance() {
             <div style={{ padding: '16px', background: 'var(--bg-tertiary)', borderRadius: 'var(--radius-md)' }}>
               <div className="stat-label">Recovery Factor</div>
               <div className="stat-value" style={{ fontSize: '28px' }}>{Number.isFinite(performance.recovery_factor) ? performance.recovery_factor.toFixed(2) : 'N/A'}</div>
+=======
+              <div className="stat-value" style={{ fontSize: '28px' }}>{performance.sharpe_ratio ? performance.sharpe_ratio.toFixed(2) : 'N/A'}</div>
+            </div>
+            <div style={{ padding: '16px', background: 'var(--bg-tertiary)', borderRadius: 'var(--radius-md)' }}>
+              <div className="stat-label">Sortino Ratio</div>
+              <div className="stat-value" style={{ fontSize: '28px' }}>{performance.sortino_ratio ? performance.sortino_ratio.toFixed(2) : 'N/A'}</div>
+            </div>
+            <div style={{ padding: '16px', background: 'var(--bg-tertiary)', borderRadius: 'var(--radius-md)' }}>
+              <div className="stat-label">Recovery Factor</div>
+              <div className="stat-value" style={{ fontSize: '28px' }}>{performance.recovery_factor ? performance.recovery_factor.toFixed(2) : 'N/A'}</div>
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
             </div>
             <div style={{ padding: '16px', background: 'var(--bg-tertiary)', borderRadius: 'var(--radius-md)' }}>
               <div className="stat-label">Drawdown (latest 500 snapshots)</div>

@@ -236,6 +236,7 @@ def test_generated_market_produces_reconfirmed_fill_and_costed_partial_ledger(tm
     for field in ("slippage_pips","spread_pips","commission_per_lot"):
         assert stress["assumptions"][field]==pytest.approx(run["assumptions"][field]*settings["cost_stress_multiplier"])
     assert stress["final_balance"] <= run["final_balance"]
+<<<<<<< HEAD
 
 
 def test_custom_columns_replay_original_source(tmp_path):
@@ -252,3 +253,5 @@ def test_custom_columns_replay_original_source(tmp_path):
     assert data.metadata["sha256"] == hashlib.sha256(raw).hexdigest()
     with pytest.raises(ValueError, match="repeated"):
         read_bars(path, **options, columns={**mapping, "low":"Max"})
+=======
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8

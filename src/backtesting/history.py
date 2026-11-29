@@ -42,7 +42,11 @@ def validate(bars, frame, zone="UTC"):
         raise ValueError("Invalid volume")
 
 
+<<<<<<< HEAD
 def read_bars(path, frame, zone, as_of, broker, symbol, synthetic=False, columns=None):
+=======
+def read_bars(path, frame, zone, as_of, broker, symbol, synthetic=False):
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
     """Read MT5 tab-separated export or comma-separated naive bar-open times."""
     raw = Path(path).read_bytes()
     if not raw.strip() or frame not in (*MINUTES, "tick") or not zone:
@@ -51,6 +55,7 @@ def read_bars(path, frame, zone, as_of, broker, symbol, synthetic=False, columns
         )
     df = pd.read_csv(BytesIO(raw), sep="\t" if b"\t" in raw.splitlines()[0] else ",")
     df.columns = [x.strip().strip("<>").lower() for x in df.columns]
+<<<<<<< HEAD
     # Map labels only. Keep the source bytes and hash unchanged for every replay.
     if columns is not None:
         allowed = {"time", "date", "open", "high", "low", "close", "bid", "ask", "tick_volume", "spread"}
@@ -67,6 +72,8 @@ def read_bars(path, frame, zone, as_of, broker, symbol, synthetic=False, columns
         df = df.rename(columns=rename)
     if not df.columns.is_unique:
         raise ValueError("Ambiguous column mapping")
+=======
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
     ts = df.date.astype(str) + " " + df.time.astype(str) if "date" in df else df.time
     local = pd.DatetimeIndex(pd.to_datetime(ts, errors="raise"))
     utc = local.tz_localize(zone, ambiguous="raise", nonexistent="raise").tz_convert(

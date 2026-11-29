@@ -499,7 +499,11 @@ def _evaluate(data, settings, output, progress=None):
     )
     (output / "summary.html").write_text(html, encoding="utf8")
     if progress:
+<<<<<<< HEAD
         progress(phase="FINALIZING",completed=len(runs),total=len(runs),window="completed")
+=======
+        progress(completed=len(runs),total=len(runs),window="completed")
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
 
 
 if __name__ == "__main__":

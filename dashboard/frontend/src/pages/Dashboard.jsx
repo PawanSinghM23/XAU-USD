@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from 'react'
 import { useLiveUpdate } from '../hooks/useLiveUpdate'
+<<<<<<< HEAD
 import {Facts} from '../components/ResearchDetails'
+=======
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
 import { api } from '../services/api'
 import { StatCard, MarketPanel, StructurePanel, LiquidityPanel, OrderBlockPanel, FVGPanel, PremiumDiscountPanel, ControlPanel } from '../components/DashboardComponents'
 import { formatCurrency, formatNumber } from '../utils/format'
@@ -66,11 +69,19 @@ export default function Dashboard({status}) {
         <p>Last gate observation: {status?.last_gate ? status.last_gate.at + ' · ' + status.last_gate.reason : 'No recorded check'}</p>
         <p>Telegram command polling: {shown(status?.telegram_polling?.state)} · Last successful poll (UTC): {shown(status?.telegram_polling?.last_success_utc)}</p>
         <p>Configured strategies: {status?.active_strategies?.join(', ') || 'Unavailable'}</p>
+<<<<<<< HEAD
         <details><summary>Quote fields, candle checks and risk checks</summary><Facts value={{health,risk,lastGate:status?.last_gate}}/></details>
       </section>
       <section className="card"><h3>Pending orders and recent plans</h3>
         <p>{activity?.pending ? activity.pending.length+' owned pending orders' : 'Broker orders unavailable'}</p>
         <details><summary>Inspect orders and signal history</summary><Facts value={activity}/></details>
+=======
+        <details><summary>Quote fields, candle checks and risk checks</summary><pre style={{overflow:'auto'}}>{JSON.stringify({health,risk,lastGate:status?.last_gate},null,2)}</pre></details>
+      </section>
+      <section className="card"><h3>Pending orders and recent plans</h3>
+        <p>{activity?.pending ? activity.pending.length+' owned pending orders' : 'Broker orders unavailable'}</p>
+        <details><summary>Inspect orders and signal history</summary><pre style={{overflow:'auto'}}>{activity ? JSON.stringify(activity,null,2) : 'Unavailable'}</pre></details>
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
       </section>
       {/* Top Stats Row */}
       <div className="grid grid-5">
@@ -106,7 +117,11 @@ export default function Dashboard({status}) {
         />
       </div>
 
+<<<<<<< HEAD
       <details className="card"><summary>Zone boundaries and mitigation by timeframe</summary><Facts value={displayMarket?.zones}/></details>
+=======
+      <details className="card"><summary>Zone boundaries and mitigation by timeframe</summary><pre>{JSON.stringify(displayMarket?.zones ?? null,null,2)}</pre></details>
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
       {/* Main Grid */}
       <div className="grid grid-2" style={{ marginTop: '20px' }}>
         {/* Market Panel */}

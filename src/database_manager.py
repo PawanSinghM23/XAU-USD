@@ -371,6 +371,7 @@ class AppSettings(Base):
     value = Column(Text, nullable=True)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
+<<<<<<< HEAD
 class DashboardUser(Base):
     __tablename__ = "dashboard_users"
     name = Column(String(36), primary_key=True)
@@ -386,6 +387,8 @@ class DashboardSession(Base):
     expires = Column(BigInteger, nullable=False, index=True)
 
 
+=======
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
 class OperatorRecord(Base):
     """Append-only receipt for one local operator transaction."""
     __tablename__ = "operator_records"

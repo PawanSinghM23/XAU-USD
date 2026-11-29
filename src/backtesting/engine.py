@@ -1331,7 +1331,11 @@ class BacktestEngine:
                 sig.direction.value,
                 sig.strategy.value,
             )
+<<<<<<< HEAD
             return "missing broker specification or cost model"
+=======
+            return
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
 
         max_pos = int(self.trading_config.max_positions)
 
@@ -1343,7 +1347,11 @@ class BacktestEngine:
                 sig.strategy.value,
                 max_pos,
             )
+<<<<<<< HEAD
             return "position capacity reached"
+=======
+            return
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
 
         equity = self.current_state.equity
         risk_amount = equity * (
@@ -1372,11 +1380,15 @@ class BacktestEngine:
                 fill_price,
                 sig.sl_price,
             )
+<<<<<<< HEAD
             if sl_distance <= 0:
                 return "stop loss on wrong side of simulated fill"
             if reward <= 0:
                 return "target on wrong side of simulated fill"
             return "reward/risk below minimum at simulated fill"
+=======
+            return
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
 
         volume = self._calculate_volume(
             risk_amount,
@@ -1394,7 +1406,11 @@ class BacktestEngine:
                 spec["volume_min"],
                 sl_distance,
             )
+<<<<<<< HEAD
             return "risk budget below minimum executable volume"
+=======
+            return
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
 
         spec_info = historical_symbol.get()
         if spec_info is not None:

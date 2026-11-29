@@ -155,6 +155,7 @@ def test_admission_rechecks_operator_ceiling(db,monkeypatch):
     with pytest.raises(OpeningDenied,match="ceiling"):db.claim_opening(req,p,.8)
     send(kind="strategy",target=name,action="volume_cap",expected_revision=c["id"],max_lots=.1)
     assert db.claim_opening(req,p,.8)
+<<<<<<< HEAD
 
 
 def test_validate_profile_without_activation(db, monkeypatch):
@@ -200,3 +201,5 @@ def test_history_cursor_handles_equal_exit_times(db,monkeypatch):
     assert [r["ticket"] for r in first["trades"]+second["trades"]]==[12,11,10]
     assert second["next_cursor"] is None
     assert second["trades"][0]["commission"]==-.1
+=======
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8

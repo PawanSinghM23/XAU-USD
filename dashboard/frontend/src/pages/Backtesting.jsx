@@ -1,5 +1,9 @@
+<<<<<<< HEAD
 import {compareLedger} from '../utils/replay.mjs'
 import { Facts, RejectedPlans } from '../components/ResearchDetails'
+=======
+import DatasetImport from './DatasetImport'
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
 import React, { useEffect, useState } from 'react'
 import createPlot from 'react-plotly.js/factory'
 import Plotly from 'plotly.js/lib/core'
@@ -10,7 +14,11 @@ import { api } from '../services/api'
 
 Plotly.register([scatter, bar, histogram])
 const Plot = createPlot(Plotly)
+<<<<<<< HEAD
 
+=======
+const strategies=['liquidity_sweep_fvg','liquidity_sweep_choch','bos_order_block','choch_order_block','displacement_fvg','liquidity_sweep_ob_fvg']
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
 const fields={start:'Development start (UTC)',validation_start:'Forward start (UTC)',split:'Holdout start (UTC)',end:'End exclusive (UTC)',initial_balance:'Starting balance',risk_percent:'Risk per trade (%)',min_risk_reward:'Minimum reward/risk',spread_pips:'Spread (pips)',slippage_pips:'Slippage (pips)',commission_per_lot:'Commission per lot',cost_stress_multiplier:'Stress multiplier',execution_delay_seconds:'Signal delay (seconds)'}
 const num=v=>typeof v==='number' && Number.isFinite(v) ? v.toLocaleString(undefined,{maximumFractionDigits:3}) : '—'
 const utc=v=>v!=null && Number.isFinite(new Date(v).getTime()) ? new Date(v).toISOString() : '—'
@@ -36,7 +44,11 @@ function Charts({run}) {
     'Strategy net P&L':pairs(groups('strategy')),'Direction net P&L':pairs(groups('direction')),'Regime net P&L':pairs(m.net_by_entry_regime||{}),'Session net P&L':pairs(m.net_by_entry_session||{}),
     'Cost attribution':pairs(m.costs||{}),'Net R distribution':{type:'histogram',x:ledger.map(t=>t.net_r)},'Holding hours':{type:'histogram',x:ledger.map(t=>(Date.parse(t.exit_time)-Date.parse(t.entry_time))/3600000)}}
   return <section id="analytics" className="card"><h3>Performance chart</h3><label>Series <select value={kind} onChange={e=>choose(e.target.value)}>{Object.keys(charts).map(k=><option key={k}>{k}</option>)}</select></label>
+<<<<<<< HEAD
     {(ledger.length||(['Balance and marked equity','Cumulative return (%)','Open positions'].includes(kind)&&obs.length))?<Plot data={Array.isArray(charts[kind])?charts[kind]:[charts[kind]]} layout={{title:{text:kind},height:360,autosize:true,margin:{l:60,t:45,r:20,b:65}}} style={{width:'100%'}} useResizeHandler config={{responsive:true,displaylogo:false,modeBarButtonsToRemove:['sendChartToCloud']}}/>:<p>No executions in this sample.</p>}</section>
+=======
+    {ledger.length?<Plot data={Array.isArray(charts[kind])?charts[kind]:[charts[kind]]} layout={{title:{text:kind},height:360,autosize:true,margin:{l:60,t:45,r:20,b:65}}} style={{width:'100%'}} useResizeHandler config={{responsive:true,displaylogo:false,modeBarButtonsToRemove:['sendChartToCloud']}}/>:<p>No executions in this sample.</p>}</section>
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
 }
 const ledgerColumns=[
   ['Ticket',t=>t.ticket],['Entry UTC',t=>Date.parse(t.entry_time)],['Exit UTC',t=>Date.parse(t.exit_time)],
@@ -44,6 +56,16 @@ const ledgerColumns=[
   ['SL',t=>t.sl],['TP',t=>t.tp],['Lots',t=>t.volume],['Gross',t=>t.gross_profit],
   ['Initial risk',t=>t.initial_risk],['Spread',t=>t.costs?.spread],['Net R',t=>t.net_r],['Commission',t=>t.costs?.commission],['Swap',t=>t.costs?.swap],['Slippage',t=>t.costs?.slippage],
   ['Net',t=>t.net_profit],['Hours',t=>(Date.parse(t.exit_time)-Date.parse(t.entry_time))/3600000],['Reason',t=>t.exit_reason]]
+<<<<<<< HEAD
+=======
+function compareLedger(a,b,read,ascending){
+  const x=read(a),y=read(b)
+  const missing=v=>v==null || (typeof v==='number'&&!Number.isFinite(v))
+  if(missing(x)||missing(y))return Number(missing(x))-Number(missing(y))
+  const delta=typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y))
+  return ascending?delta:-delta
+}
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
 function Ledger({run}){
   const [side,S]=useState(''),[strat,T]=useState(''),[outcome,O]=useState(''),[start,A]=useState(''),[end,B]=useState(''),[page,P]=useState(0),[ticket,inspect]=useState(null)
   const [search,find]=useState("")
@@ -76,6 +98,7 @@ function Study({name,onPin,onError}){
     {['report.json' ,'summary.csv','ledger.csv',...(doc.summary_html?['summary.html']:[]),...(doc.summary_pdf?['summary.pdf']:[])].map(f=><button key={f} className="btn" onClick={()=>download('/api/replays/'+encodeURIComponent(name)+'/'+f,f).catch(e=>onError(message(e)))}>{f}</button>)} <button className="btn" onClick={()=>window.print()}>Print / save PDF</button>
   </section><details className="card"><summary>Plan decisions and rejection reasons · {r.decisions?.length||0}</summary>
     <p>Most recent 100 decisions in this evaluation. The JSON export contains the full history.</p>
+<<<<<<< HEAD
     <ol>{(r.decisions||[]).slice(-100).map((d,i)=><li key={i}><details><summary>{utc(d.time)} · {d.state} · {d.reason}</summary><pre>{JSON.stringify(r.decisions.filter(v=>v.key===d.key),null,2)}</pre></details></li>)}</ol></details><RejectedPlans key={name+index} events={r.decisions}/><Charts run={r}/><Ledger key={name+index} run={r}/></>
 }
 export default function Backtesting(){
@@ -84,6 +107,15 @@ export default function Backtesting(){
   useEffect(()=>{api.get('/api/history/controls').then(r=>setControls(r.data)).catch(e=>E(message(e)))},[])
   const strategies=controls?.strategies??[]
   const pick=(key,items)=>{const dataset=items.find(d=>d.id===key);D(key);T(dataset?.strategies || dataset?.available_strategies || []);F({simulation_mode:"both",expected_data_sha256:dataset?.quality?.sha256,limits:{},...dataset?.defaults,...dataset?.financing,max_positions:dataset?.max_positions??null,risk_sensitivity:!!dataset?.risk_sensitivity})}
+=======
+    <ol>{(r.decisions||[]).slice(-100).map((d,i)=><li key={i}><details><summary>{utc(d.time)} · {d.state} · {d.reason}</summary><pre>{JSON.stringify(r.decisions.filter(v=>v.key===d.key),null,2)}</pre></details></li>)}</ol></details><Charts run={r}/><Ledger key={name+index} run={r}/></>
+}
+export default function Backtesting(){
+  const [sets,S]=useState([]),[catalog,C]=useState([]),[legacy,L]=useState([]),[saved,Q]=useState(null),[id,D]=useState(''),[form,F]=useState({}),[selected,T]=useState(strategies),[job,J]=useState(null),[study,V]=useState(''),[pins,P]=useState([]),[error,E]=useState(''),[busy,W]=useState(false)
+  const [step,setStep]=useState(location.search?1:0),[controls,setControls]=useState(null),[jobs,setJobs]=useState([])
+  useEffect(()=>{api.get('/api/history/controls').then(r=>setControls(r.data)).catch(e=>E(message(e)))},[])
+  const pick=(key,items)=>{const dataset=items.find(d=>d.id===key);D(key);T(dataset?.strategies || strategies);F({simulation_mode:"both",limits:{},...dataset?.defaults,...dataset?.financing,max_positions:dataset?.max_positions??null,risk_sensitivity:!!dataset?.risk_sensitivity})}
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
   useEffect(()=>{let live=true,timer,seen
     api.get('/api/history/datasets').then(({data})=>{if(live){S(data.datasets);if(data.datasets.length)pick(data.datasets.find(x=>x.id===new URLSearchParams(location.search).get("dataset"))?.id||data.datasets[0].id,data.datasets)}}).catch(e=>live&&E(message(e)))
     api.get('/api/backtests').then(r=>live&&L(r.data.reports)).catch(e=>live&&E(message(e)))
@@ -95,12 +127,21 @@ export default function Backtesting(){
   async function submit(e){e.preventDefault();W(true);E('');try{const {data}=await api.post('/api/history/job',{dataset:id,strategies:selected,...form});J(data);setStep(0)}catch(e){E(message(e))}finally{W(false)}}
   return <main className="page"><h1>Historical testing</h1><p>Replay imported prices against the shared strategy engine. Simulated results do not establish future profitability.</p>
     {error&&<div role="alert" className="card">{error} <button onClick={()=>E('')}>Dismiss</button></div>}
+<<<<<<< HEAD
     <nav className="card"><a href="#configure" onClick={()=>setStep(1)}>New Backtest</a> · <a href="/historical-data">Historical Data</a> · <a href="#jobs">Running Jobs</a> · <a href="#results">Completed Runs</a> {study&&<>· <a href="#analytics">Performance Analytics</a> · <a href="#ledger">Trade Ledger</a> · <a href="#rejections">Rejected Plans</a> · <a href="#exports">Reports</a></>} {pins.length>0&&<a href="#compare">Strategy Comparison</a>}</nav>
     <p>{sets.length} datasets · {sets.filter(d=>d.quality).length} with saved validation · {catalog.length} completed studies · {active?1:0} running · {jobs.filter(j=>j.state==="failed").length} failed in recent job history</p>
     <section className="card" id="configure"><h2>New Backtest</h2>{!sets.length?<p>No historical datasets yet. <a href="/historical-data">Import or fetch GOLD data</a> to begin.</p>:!step?<button className="btn btn-primary" onClick={()=>setStep(1)}>New Backtest</button>:<form key={step} onSubmit={e=>{e.preventDefault();if(step<8)setStep(step+1);else submit(e)}}>
     <h3>Step {step} of 8 · {['Dataset','Strategies and accounts','Trading direction','Evaluation period','Capital','Risk limits','Execution costs','Review and run'][step-1]}</h3>
     {step===1&&<><label>Dataset <select value={id} onChange={e=>pick(e.target.value,sets)}>{sets.map(d=><option key={d.id}>{d.id}</option>)}</select></label><Facts value={{source:current?.source,timeframe:current?.frame,timezone:current?.zone,price_basis:current?.price_basis,quality:current?.quality}}/><details><summary>Reviewed contract</summary><Facts value={current?.spec}/></details><label><input type="checkbox" required/> I reviewed the source and data quality warnings</label></>}
     {step===2&&<><label>Account mode<select value={form.simulation_mode} onChange={e=>F({...form,simulation_mode:e.target.value})}><option value="both">Independent accounts and combined portfolio</option><option value="independent">Independent only</option><option value="portfolio">Shared portfolio only</option></select></label><fieldset><legend>Strategies</legend><button type="button" onClick={()=>T(strategies)}>Select all</button> <button type="button" onClick={()=>T([])}>Clear all</button>{strategies.map(s=><label key={s}><input type="checkbox" checked={selected.includes(s)} onChange={()=>T(selected.includes(s)?selected.filter(q=>q!==s):[...selected,s])}/>{title(s)} </label>)}</fieldset><details><summary>Deployment strategy parameters</summary><Facts value={controls?.smc}/></details></>}
+=======
+    <nav className="card"><a href="#configure" onClick={()=>setStep(1)}>New Backtest</a> · <a href="/historical-data">Historical Data</a> · <a href="#jobs">Running Jobs</a> · <a href="#results">Completed Runs</a> {study&&<>· <a href="#analytics">Performance Analytics</a> · <a href="#ledger">Trade Ledger</a> · <a href="#exports">Reports</a></>} {pins.length>0&&<a href="#compare">Strategy Comparison</a>}</nav>
+    <p>{sets.length} datasets · {sets.filter(d=>d.quality).length} with saved validation · {catalog.length} completed studies · {active?1:0} running · {jobs.filter(j=>j.state==="failed").length} failed in recent job history</p>
+    <section className="card" id="configure"><h2>New Backtest</h2>{!sets.length?<p>No historical datasets yet. <a href="/historical-data">Import or fetch GOLD data</a> to begin.</p>:!step?<button className="btn btn-primary" onClick={()=>setStep(1)}>New Backtest</button>:<form key={step} onSubmit={e=>{e.preventDefault();if(step<8)setStep(step+1);else submit(e)}}>
+    <h3>Step {step} of 8 · {['Dataset','Strategies and accounts','Trading direction','Evaluation period','Capital','Risk limits','Execution costs','Review and run'][step-1]}</h3>
+    {step===1&&<><label>Dataset <select value={id} onChange={e=>pick(e.target.value,sets)}>{sets.map(d=><option key={d.id}>{d.id}</option>)}</select></label><pre>{JSON.stringify({quality:current?.quality,contract:current?.spec,basis:current?.price_basis,size_bytes:current?.bytes,source:current?.source},null,2)}</pre><label><input type="checkbox" required/> I reviewed the source and data quality warnings</label></>}
+    {step===2&&<><label>Account mode<select value={form.simulation_mode} onChange={e=>F({...form,simulation_mode:e.target.value})}><option value="both">Independent accounts and combined portfolio</option><option value="independent">Independent only</option><option value="portfolio">Shared portfolio only</option></select></label><fieldset><legend>Strategies</legend><button type="button" onClick={()=>T(strategies)}>Select all six</button>{strategies.map(s=><label key={s}><input type="checkbox" checked={selected.includes(s)} onChange={()=>T(selected.includes(s)?selected.filter(q=>q!==s):[...selected,s])}/>{title(s)} </label>)}</fieldset><details><summary>Deployment strategy parameters</summary><pre>{JSON.stringify(controls?.smc,null,2)}</pre></details></>}
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
     {step===3&&<label>Entry direction <select value={form.direction} onChange={e=>F({...form,direction:e.target.value})}>{['BOTH','BUY','SELL'].map(d=><option key={d}>{d}</option>)}</select></label>}
     <div className="grid grid-4">{Object.entries(fields).map(([k,label],i)=>((i<4?4:i===4?5:i<7?6:7)===step)&&<label key={k}>{label}<input required type={i<4?'text':'number'} step="any" value={form[k]??''} onChange={e=>F({...form,[k]:i<4||e.target.value===''?e.target.value:+e.target.value})}/></label>)}</div>
     {step===5&&<fieldset><legend>Margin model</legend><label><input type="checkbox" checked={!!form.linear_margin} onChange={e=>F({...form,linear_margin:e.target.checked?{leverage:1,quote_to_account:1}:null})}/> Apply leverage model with reviewed margin floor</label>{form.linear_margin&&['leverage','quote_to_account'].map(k=><label key={k}>{title(k)} <input required type="number" min="0.0000001" step="any" value={form.linear_margin[k]} onChange={e=>F({...form,linear_margin:{...form.linear_margin,[k]:+e.target.value}})}/></label>)}</fieldset>}
@@ -108,9 +149,15 @@ export default function Backtesting(){
     {step===6&&<><div className="grid grid-4">{Object.entries(controls?.limits||{}).map(([k,v])=><label key={k}>{title(k)} <input required type="number" step="any" min={k==="min_free_margin_percent"?v:0} max={k==="min_free_margin_percent"?100:v} value={form.limits?.[k]??v} onChange={e=>F({...form,limits:{...form.limits,[k]:+e.target.value}})}/></label>)}<label>Maximum positions<input type="number" min="1" max={controls?.max_positions} value={form.max_positions??controls?.max_positions??''} onChange={e=>F({...form,max_positions:+e.target.value})}/></label></div><label><input type="checkbox" checked={form.risk_sensitivity} onChange={e=>F({...form,risk_sensitivity:e.target.checked})}/> Evaluate half-risk sizing</label></>}
     {step===7&&<fieldset><legend>Financing</legend><label><input type="checkbox" checked={!!form.swap_enabled} onChange={e=>F({...form,swap_enabled:e.target.checked,swap_weekday_weights:form.swap_weekday_weights||[0,0,0,0,0,0,0]})}/> Charge reviewed long/short swap at rollover</label>{form.swap_enabled&&['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((d,i)=><label key={d}>{d} weight <input type="number" min="0" step="any" required value={form.swap_weekday_weights[i]} onChange={e=>F({...form,swap_weekday_weights:form.swap_weekday_weights.map((x,j)=>j===i?+e.target.value:x)})}/></label>)}</fieldset>}
     {step===7&&<p>OHLC uses an assumed spread. Tick replay uses recorded bid/ask; stress changes only unobserved costs.</p>}
+<<<<<<< HEAD
     {step===8&&<Facts value={{dataset:id,strategies:selected,...form,effective_limits:{...controls?.limits,...form.limits}}}/>}
     <button type="button" onClick={()=>setStep(step-1)}>Back</button> <button className="btn btn-primary" disabled={busy||!selected.length||(step===8&&(!job||active))}>{step===8?'Run Backtest':'Continue'}</button></form>}</section>
     <section className="card" id="jobs"><h2>Jobs</h2>{active&&<><Facts value={job.progress}/>{job.progress?.total>0&&<progress aria-label="Completed evaluations" value={job.progress.completed} max={job.progress.total}/>}</>}{jobs.map(j=><p key={j.id}>{j.created} · {j.dataset} · {j.state} <button disabled={active||!sets.some(d=>d.id===j.dataset)} onClick={()=>{pick(j.dataset,sets);F(Object.fromEntries(Object.entries(j.configuration).filter(([k])=>Object.keys(fields).includes(k)||['direction','limits','simulation_mode','risk_sensitivity','max_positions','linear_margin','swap_enabled','swap_weekday_weights','expected_data_sha256'].includes(k))));T(j.configuration.strategies||strategies);setStep(1);location.hash='configure'}}>Reuse configuration</button></p>)}
+=======
+    {step===8&&<pre>{JSON.stringify({dataset:id,strategies:selected,...form,effective_limits:{...controls?.limits,...form.limits},quality:current?.quality},null,2)}</pre>}
+    <button type="button" onClick={()=>setStep(step-1)}>Back</button> <button className="btn btn-primary" disabled={busy||!selected.length||(step===8&&(!job||active))}>{step===8?'Run Backtest':'Continue'}</button></form>}</section>
+    <section className="card" id="jobs"><h2>Jobs</h2>{active&&<pre>{JSON.stringify(job.progress,null,2)}</pre>}{jobs.map(j=><p key={j.id}>{j.created} · {j.dataset} · {j.state} <button disabled={active||!sets.some(d=>d.id===j.dataset)} onClick={()=>{pick(j.dataset,sets);F(Object.fromEntries(Object.entries(j.configuration).filter(([k])=>Object.keys(fields).includes(k)||['direction','limits','simulation_mode','risk_sensitivity','max_positions','linear_margin','swap_enabled','swap_weekday_weights','expected_data_sha256'].includes(k))));T(j.configuration.strategies||strategies);setStep(1);location.hash='configure'}}>Reuse configuration</button></p>)}
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
     {job?.state!=='idle'&&job&&<p aria-live="polite">{job.dataset} · {job.state} {job.progress?.total?job.progress.completed+'/'+job.progress.total+' periods and strategy sets':''} {job.reason} {active&&<button className="btn" onClick={()=>api.delete('/api/history/job/'+job.id).then(r=>J(r.data)).catch(e=>E(message(e)))}>Cancel replay</button>}</p>}</section>
     <section id="results" className="card"><h2>Stored studies</h2><select aria-label="Select stored study" value={study} onChange={e=>V(e.target.value)}><option value="">Select a study</option>{catalog.map(n=><option key={n}>{n}</option>)}</select>{!catalog.length&&<p>No completed studies.</p>}</section>
     {study&&<Study key={study} name={study} onError={E} onPin={p=>P(ps=>[...ps.filter(x=>x.name!==p.name||x.index!==p.index),p].slice(-4))}/>}

@@ -110,6 +110,7 @@ def sample_position():
         "comment": "SMC_liquidity_sweep_fvg",
         "time_open": datetime(2024, 6, 1, 12, 0, tzinfo=timezone.utc),
         "time_update": datetime(2024, 6, 1, 12, 0, tzinfo=timezone.utc),
+<<<<<<< HEAD
     }
 
 @pytest.fixture
@@ -122,3 +123,6 @@ def audit_db(tmp_path, monkeypatch):
     monkeypatch.setattr(request_audit, "db_manager", db)
     yield
     db.engine.dispose()
+=======
+    }
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8

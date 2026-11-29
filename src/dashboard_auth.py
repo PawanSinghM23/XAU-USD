@@ -108,7 +108,11 @@ class ControlBudget:
 
 
 _budget = ControlBudget()
+<<<<<<< HEAD
 _LIMITED = {"/api/notifications/test", "/api/trade", "/api/risk/config", "/api/control/resume", "/api/control/clear_emergency",
+=======
+_LIMITED = {"/api/trade", "/api/risk/config", "/api/control/resume", "/api/control/clear_emergency",
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
             "/api/backtests", "/api/history/job", "/api/operator/commands"}
 
 
@@ -119,8 +123,11 @@ def resolve_identity(token,primary):
     """Named credentials use digests of high-entropy tokens from a host-only file."""
     if not token or not primary:return None
     if hmac.compare_digest(token.encode(),primary.encode()):return ("local-dashboard-operator","operator")
+<<<<<<< HEAD
     from src.operator_sessions import PREFIX, resolve
     if token.startswith(PREFIX):return resolve(token)
+=======
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
     filename=os.environ.get("DASHBOARD_USERS_FILE")
     if not filename:return None
     try:
@@ -158,7 +165,11 @@ async def require_auth(request: Request) -> bool:
     if not principal:raise HTTPException(401,"Invalid operator identity")
     identity.set(principal)
     if request.method not in {"GET","HEAD","OPTIONS"} and principal[1]!="operator":
+<<<<<<< HEAD
         if request.url.path!="/api/session/logout" and not (principal[1]=="analyst" and request.method=="POST" and request.url.path=="/api/operator/commands"):
+=======
+        if not (principal[1]=="analyst" and request.method=="POST" and request.url.path=="/api/operator/commands"):
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
             raise HTTPException(403,"This operation requires an operator")
     if request.method == "POST" and request.url.path in _LIMITED and not _budget.allow(time.monotonic()):
         raise HTTPException(429, "Operator write limit reached", headers={"Retry-After": "60"})

@@ -177,6 +177,7 @@ def history(target:str|None=Query(None,max_length=100),limit:int=Query(50,ge=1,l
         return [receipt(r) for r in q.order_by(OperatorRecord.completed.desc()).limit(limit)]
 
 
+<<<<<<< HEAD
 class ProfileDraft(BaseModel):
     model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
     expected_revision: str | None = Field(None,max_length=36)
@@ -201,6 +202,8 @@ def preview_profile(draft: ProfileDraft):
                        for k,v in proposed.items() if prior[k]!=v]}
 
 
+=======
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
 @router.get("/profile")
 def profile():
     from dashboard.backend.main import operator_broker_allowed

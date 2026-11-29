@@ -2,7 +2,10 @@
 from __future__ import annotations
 
 import asyncio
+<<<<<<< HEAD
 import hashlib
+=======
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
 import json
 import os
 import re
@@ -90,14 +93,21 @@ def validate_profile(settings):
     if spec["volume_max"]<spec["volume_min"] or spec.get("name")!=settings["dataset"].get("symbol"):raise ValueError("Inconsistent dataset contract")
     spec_keys = {"name","pip_size","point","digits","tick_size","tick_value","contract_size","volume_min","volume_max",
                  "volume_step","stops_level","freeze_level","margin_per_lot","swap_long","swap_short"}
+<<<<<<< HEAD
     if set(settings)-allowed or set(settings["dataset"])-{"symbol","frame","broker","zone","as_of","synthetic","columns"} or set(settings["symbol_spec"])-spec_keys:
+=======
+    if set(settings)-allowed or set(settings["dataset"])-{"symbol","frame","broker","zone","as_of","synthetic"} or set(settings["symbol_spec"])-spec_keys:
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
         raise ValueError("Unrecognized dataset settings")
 
 
 
 @router.get("/datasets")
 def datasets():
+<<<<<<< HEAD
     from src.config_loader import config
+=======
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
     rows = []
     root = HISTORY / "datasets"
     for key in sorted({p.stem for p in root.glob("*.json")} | {p.name for p in root.glob("*") if p.is_dir() and _ID.fullmatch(p.name)}):
@@ -110,13 +120,18 @@ def datasets():
                 if path.is_symlink() or path.stat().st_size > 65536:
                     continue
                 quality = json.loads(path.read_text())
+<<<<<<< HEAD
             rows.append(dict(id=key,available_strategies=list(config.smc.strategies),bytes=csv.stat().st_size,price_basis=cfg["price_basis"],currency=cfg.get("account_currency"),source=cfg["dataset"]["broker"],zone=cfg["dataset"]["zone"],financing={k:cfg[k] for k in ("linear_margin","swap_enabled","swap_weekday_weights") if k in cfg},spec=cfg["symbol_spec"], strategies=cfg.get("strategies"), managed=managed, quality=quality, symbol=cfg["dataset"]["symbol"], frame=cfg["dataset"]["frame"],
+=======
+            rows.append(dict(id=key,bytes=csv.stat().st_size,price_basis=cfg["price_basis"],currency=cfg.get("account_currency"),source=cfg["dataset"]["broker"],zone=cfg["dataset"]["zone"],financing={k:cfg[k] for k in ("linear_margin","swap_enabled","swap_weekday_weights") if k in cfg},spec=cfg["symbol_spec"], strategies=cfg.get("strategies"), managed=managed, quality=quality, symbol=cfg["dataset"]["symbol"], frame=cfg["dataset"]["frame"],
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
                              synthetic=cfg["dataset"]["synthetic"], defaults={**{k:cfg[k] for k in _KEYS}, "direction":cfg.get("direction","BOTH")}, max_positions=cfg.get("max_positions"), risk_sensitivity=cfg.get("risk_sensitivity",False)))
         except (OSError,KeyError,TypeError,ValueError):
             continue
     return {"datasets":rows}
 
 
+<<<<<<< HEAD
 def job_status(job):
     """Expose the worker phase without changing the legacy supervisor state."""
     row = {k:job[k] for k in ("id","dataset","state","progress","reason","configuration_sha256") if k in job}
@@ -131,6 +146,11 @@ def job_status(job):
 def _save_status(job):
     path = HISTORY / "jobs" / "latest.json"
     row = job_status(job)
+=======
+def _save_status(job):
+    path = HISTORY / "jobs" / "latest.json"
+    row = {k:job[k] for k in ("id","dataset","state","progress","reason") if k in job}
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
     _journal(job,row)
     temp = path.with_suffix(".tmp")
     temp.write_text(json.dumps(row), encoding="utf8")
@@ -151,7 +171,11 @@ def snapshot():
             else:
                 job.update(state="interrupted",reason="Dashboard stopped before publication; start a new evaluation.")
             _save_status(job)
+<<<<<<< HEAD
         return job_status(job)
+=======
+        return job
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
     job = _active
     if "process" in job:
         code = job["process"].poll()
@@ -180,7 +204,11 @@ def snapshot():
                 job.pop("process").stdin.close()
                 job.pop("scratch").cleanup()
                 _save_status(job)
+<<<<<<< HEAD
     return job_status(job)
+=======
+    return {k:v for k,v in job.items() if k in ("state","id","dataset","progress","reason")}
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
 
 
 @router.get("/job")
@@ -237,7 +265,10 @@ def start(request: ReplayRequest):
             scratch.cleanup()
             raise
         _active=dict(id=uuid4().hex,dataset=request.dataset,state="running",cancelled=False,
+<<<<<<< HEAD
                      configuration_sha256=hashlib.sha256(json.dumps(cfg,sort_keys=True,separators=(",",":")).encode()).hexdigest(),
+=======
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
                      process=child,scratch=scratch,progress={"phase":"QUEUED"},configuration=cfg)
         try:
             _save_status(_active)
@@ -401,7 +432,11 @@ def controls():
     from dataclasses import asdict
     from src.backtesting.limits import defaults
     from src.config_loader import config
+<<<<<<< HEAD
     return dict(strategies=list(config.smc.strategies),limits=defaults(config),max_positions=config.trading.max_positions,smc=asdict(config.smc))
+=======
+    return dict(limits=defaults(config),max_positions=config.trading.max_positions,smc=asdict(config.smc))
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
 
 
 @router.get("/datasets/{key}/{action}")

@@ -122,7 +122,11 @@ def test_invalid_negative_risk_percent_rejected(main_mod):
     assert store == {}
 
 
+<<<<<<< HEAD
 def test_nan_risk_percent_rejected(main_mod,audit_db):
+=======
+def test_nan_risk_percent_rejected(main_mod):
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
     import httpx
     from src.dashboard_auth import config
 

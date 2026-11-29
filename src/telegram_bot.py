@@ -171,6 +171,7 @@ class TelegramBot:
                 parse_mode=parse_mode,
                 reply_markup=reply_markup
             )
+<<<<<<< HEAD
             outcome = "ACKNOWLEDGED"
         except (Forbidden, InvalidToken):
             outcome = "REJECTED"
@@ -200,6 +201,10 @@ class TelegramBot:
             return "REJECTED"
         except TelegramError:
             return "UNKNOWN"
+=======
+        except TelegramError as e:
+            logger.error(f"Failed to send Telegram message: {e}")
+>>>>>>> b614b6cb03f88feb350167c91a34dfa10e717dc8
 
     # --- Command Handlers ---
 
